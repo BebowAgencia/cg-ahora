@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ayer.py 1.0.0 — «Ayer, cerrado», la diana de los modelos y el marcador del año, para la app de calentamientoglobal.es.
+"""ayer.py 1.1.0 — «Ayer, cerrado», la diana de los modelos y el marcador del año, para la app de calentamientoglobal.es.
 
 Cada pasada hace lo que toque según la hora (todo es repetible: si una pasada se salta, la siguiente lo recoge):
 
@@ -35,7 +35,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 WEB = "https://davidbebow.github.io/temperaturas-mar-espana/"
 AEMET = "https://opendata.aemet.es/opendata/api"
 PROVINCIAS = ["%02d" % i for i in range(1, 53)]
@@ -507,8 +507,24 @@ def marcador(series_e, ayer):
                 break
         if not calles or calles[-1][0] != a_act or len(calles) < 6:
             return None
+        hoy = calles[-1][1]
+        antes = calles[:-1]
+        vals = [v for _, v in antes]
+        med_fecha = statistics.median(vals)
+        # Aún no hay carrera (p. ej. heladas a primeros de noviembre): el bloque no sale
+        if med_fecha < 1 and max(vals + [hoy]) < 3:
+            return None
+        mas = sum(1 for v in vals if v > hoy)
+        igual = sum(1 for v in vals if v == hoy)
+        rec = max(antes, key=lambda x: (x[1], x[0]))
+        # calles a la vista: las 10 últimas temporadas y la actual; el récord, aunque sea más viejo
+        vista = antes[-10:]
+        if rec not in vista:
+            vista = [rec] + vista
         return {"c": nombre, "u": c["u"] / 10, "temp": c["temp"], "hasta": ayer.isoformat(),
-                "a": calles, "mediana": statistics.median(totales), "completas": len(totales)}
+                "a": vista + [calles[-1]], "rec": rec, "de": len(calles), "desde": calles[0][0],
+                "puesto": mas + 1, "empates": igual, "menos": sum(1 for v in vals if v < hoy) + 1,
+                "med_fecha": med_fecha, "mediana": statistics.median(totales), "completas": len(totales)}
     return None
 
 
