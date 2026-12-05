@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ayer.py 1.1.0 — «Ayer, cerrado», la diana de los modelos y el marcador del año, para la app de calentamientoglobal.es.
+"""ayer.py 1.1.1 — «Ayer, cerrado», la diana de los modelos y el marcador del año, para la app de calentamientoglobal.es.
 
 Cada pasada hace lo que toque según la hora (todo es repetible: si una pasada se salta, la siguiente lo recoge):
 
@@ -26,6 +26,7 @@ Entorno: AEMET_API_KEY (solo para el paso 2), CG_LOCAL=<carpeta> para leer las e
 """
 import gzip
 import json
+import math
 import os
 import statistics
 import sys
@@ -35,7 +36,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 WEB = "https://davidbebow.github.io/temperaturas-mar-espana/"
 AEMET = "https://opendata.aemet.es/opendata/api"
 PROVINCIAS = ["%02d" % i for i in range(1, 53)]
@@ -556,7 +557,8 @@ def resumen(h, ine, ultimo, dias):
             bx.append(ex)
             bn.append(en)
         if dist:
-            out[mo] = [len(dist), round(sum(dist) / len(dist)), round(sum(bx) / len(bx)), round(sum(bn) / len(bn))]
+            r = lambda v: int(math.floor(v + 0.5))      # como Math.round de la app: mismas cifras en los dos sitios
+            out[mo] = [len(dist), r(sum(dist) / len(dist)), r(sum(bx) / len(bx)), r(sum(bn) / len(bn))]
     return out
 
 
@@ -739,8 +741,10 @@ def main():
                 if r30:
                     fila["r30"] = r30
                 rt = resumen(h, ine, ayer, DIAS_HIST)
-                if rt and max(v[0] for v in rt.values()) >= 7:
-                    tot["municipios_hist7"] += 1
+                if rt:
+                    fila["nd"] = max(v[0] for v in rt.values())   # días del histórico (el modelo con más)
+                    if fila["nd"] >= 7:
+                        tot["municipios_hist7"] += 1
             out["m"][ine] = fila
             tot["municipios_cierre"] += 1
             if out["est"][e]["marc"]:
