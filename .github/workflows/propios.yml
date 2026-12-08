@@ -1,0 +1,44 @@
+# Los datos de los avisos propios de la app («Lo que no es normal»): docs/propios/. Lo hace propios.py.
+# No necesita ningún secreto: lee la previsión y los modelos publicados en temperaturas-mar-espana y las series
+# de este repositorio. Dos pasadas por la tarde (17:40 y 18:40 UTC): el plugin de WordPress manda los avisos
+# a las 20:00 hora local con la más reciente de hoy. Minuto 40: lejos de ahora.yml (8 y 38) y de ayer.yml (20 y 50).
+name: Avisos propios
+
+on:
+  schedule:
+    - cron: "40 17,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: propios
+  cancel-in-progress: false
+
+jobs:
+  propios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Datos de los avisos de mañana
+        run: python3 propios.py
+
+      - name: Guardar
+        run: |
+          git config user.name "propios"
+          git config user.email "propios@users.noreply.github.com"
+          git add docs/propios
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -q -m "Propios: $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5; do
+            if git push -q; then exit 0; fi
+            sleep $((i * 10))
+            git pull -q --rebase
+          done
+          exit 1
