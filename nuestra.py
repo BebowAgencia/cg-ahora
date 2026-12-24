@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nuestra.py 1.0.0 — «Nuestra previsión» de calentamientoglobal.es, para la web (/el-tiempo/) y la app.
+"""nuestra.py 1.0.1 — «Nuestra previsión» de calentamientoglobal.es, para la web (/el-tiempo/) y la app.
 
 Mezcla lo que dicen AEMET, ECMWF, ICON, GFS y ARPEGE para cada municipio, después de quitarle a cada uno lo que
 ha fallado en las últimas tres semanas, y pesa cada uno por su acierto.
@@ -8,7 +8,7 @@ ha fallado en las últimas tres semanas, y pesa cada uno por su acierto.
     docs/ayer/hist/<prov>.json   (de ayer.py, este mismo repo) la previsión de la víspera de cada modelo por municipio
                                  y lo medido por estación, día a día. De aquí salen el sesgo y el acierto.
     nuestra_tramos.json          municipio → [km a su estación, desnivel]. Fijo; sale del maestro del almacén.
-    docs/modelos/<prov>.json y docs/prediccion/<prov>.json de temperaturas-mar-espana: lo previsto para hoy y los
+    modelos/<prov>.json y prediccion/<prov>.json publicados por temperaturas-mar-espana (su docs/ es la raíz): lo previsto para hoy y los
                                  cuatro días siguientes.
 
   DOS TRAMOS (medido el 24-12-2026, prueba3_vecina.py: la corrección no se hereda de una estación vecina)
@@ -24,17 +24,18 @@ ha fallado en las últimas tres semanas, y pesa cada uno por su acierto.
     docs/nuestra/estado.json     recuentos y el marcador de España (para la página de método).
 
 Todo en décimas de grado, enteros. Nunca inventa: con menos de dos fuentes para un día no hay cifra (null).
-Entorno de pruebas: CG_LOCAL=<carpeta con docs/modelos y docs/prediccion>, CG_AHORA=AAAA-MM-DDTHH:MM (UTC).
+Entorno de pruebas: CG_LOCAL=<carpeta con modelos/ y prediccion/>, CG_AHORA=AAAA-MM-DDTHH:MM (UTC).
 """
 import json
 import math
 import os
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 WEB = "https://davidbebow.github.io/temperaturas-mar-espana/"
 PROVINCIAS = ["%02d" % i for i in range(1, 53)]
 MODELOS = ["aemet", "ecmwf", "icon", "gfs", "arpege"]
@@ -86,7 +87,7 @@ def web(ruta):
         return leer(os.path.join(local, ruta))
     for intento in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(WEB + ruta, headers=UA), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(WEB + ruta + "?t=%d" % time.time(), headers=UA), timeout=60) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:                           # noqa: BLE001 — se reintenta y, si no, se queda sin ese fichero
             log("  no llega", ruta, type(e).__name__)
@@ -366,7 +367,7 @@ def main():
     for p in PROVINCIAS:
         if p not in hists:
             continue
-        prev = previsto(web("docs/modelos/%s.json" % p), web("docs/prediccion/%s.json" % p), hoy, ahora)
+        prev = previsto(web("modelos/%s.json" % p), web("prediccion/%s.json" % p), hoy, ahora)
         sal = {}
         for ine, x in mun.items():
             if x["prov"] != p or ine not in prev:
