@@ -1,0 +1,43 @@
+# «Nuestra previsión» para la web y la app (docs/nuestra/). Lo hace nuestra.py.
+# No pide nada a AEMET: lee docs/ayer/hist/ (lo que deja ayer.yml) y las previsiones publicadas en temperaturas-mar-espana.
+# Minuto 28: lejos de ahora.yml (8 y 38) y de ayer.yml (20 y 50) para no pisarse al subir.
+name: Nuestra previsión
+
+on:
+  schedule:
+    - cron: "28 2,5,7,9,13,17,21,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nuestra
+  cancel-in-progress: false
+
+jobs:
+  nuestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calcular
+        run: python3 nuestra.py
+
+      - name: Guardar
+        run: |
+          git config user.name "nuestra"
+          git config user.email "nuestra@users.noreply.github.com"
+          git add docs/nuestra
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -q -m "Nuestra previsión: $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5; do
+            if git push -q; then exit 0; fi
+            sleep $((i * 10))
+            git pull -q --rebase
+          done
+          exit 1
