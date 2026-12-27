@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nuestra.py 1.0.1 — «Nuestra previsión» de calentamientoglobal.es, para la web (/el-tiempo/) y la app.
+"""nuestra.py 1.1.0 — «Nuestra previsión» de calentamientoglobal.es, para la web (/el-tiempo/) y la app.
 
 Mezcla lo que dicen AEMET, ECMWF, ICON, GFS y ARPEGE para cada municipio, después de quitarle a cada uno lo que
 ha fallado en las últimas tres semanas, y pesa cada uno por su acierto.
@@ -24,7 +24,13 @@ ha fallado en las últimas tres semanas, y pesa cada uno por su acierto.
     docs/nuestra/estado.json     recuentos y el marcador de España (para la página de método).
 
 Todo en décimas de grado, enteros. Nunca inventa: con menos de dos fuentes para un día no hay cifra (null).
-Entorno de pruebas: CG_LOCAL=<carpeta con modelos/ y prediccion/>, CG_AHORA=AAAA-MM-DDTHH:MM (UTC).
+LLUVIA (1.1.0; si falla o falta nuestra_lluvia_coef.json, la salida es la de la 1.0.1)
+  nuestra_lluvia_coef.json     ajuste de la prueba (bloque A). nuestra_lluvia_ref.json: los 612 municipios comprobables.
+  por municipio "l"            5 días de [probabilidad %, litros×10, mínimo×10, máximo×10, AEMET %, modelos con 1 l, modelos]
+  "lh" [litros×10, horas]      lo ya caído hoy (1 l o más). "lu" últimos 7 días comprobados [fecha, medido×10, prob., AEMET]
+  docs/nuestra/hist_lluvia/    lo dicho la víspera y lo medido, 365 días. estado.json lleva la clave "lluvia".
+
+Entorno de pruebas: CG_LOCAL=<carpeta con modelos/, prediccion/ y lluvias_municipios.json>, CG_AHORA=AAAA-MM-DDTHH:MM (UTC).
 """
 import json
 import math
@@ -35,7 +41,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 WEB = "https://davidbebow.github.io/temperaturas-mar-espana/"
 PROVINCIAS = ["%02d" % i for i in range(1, 53)]
 MODELOS = ["aemet", "ecmwf", "icon", "gfs", "arpege"]
@@ -259,6 +265,231 @@ def previsto(modelos_j, pred_j, hoy, ahora):
     return out
 
 
+# ───────────────────────── lluvia ─────────────────────────
+LL_COEF, LL_REF = "nuestra_lluvia_coef.json", "nuestra_lluvia_ref.json"
+LL_HIST = os.path.join(SALIDA, "hist_lluvia")
+LL_MOD = ["ecmwf", "icon", "arpege", "gfs"]
+LL_GUARDA = 365                     # días de histórico
+LL_VENTANAS = (30, 60, 90)
+LL_CASOS70, LL_MIN70 = 200, 55.0    # vigilancia: con 200 casos de 70 % o más, tiene que llover en el 55 % o más
+LL_DIAS_PROPIOS = 15
+LL_TRAMOS = [("0-10", 0, 10), ("10-30", 10, 30), ("30-50", 30, 50), ("50-70", 50, 70), ("70-90", 70, 90), ("90-100", 90, 101)]
+
+
+def num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None
+
+
+def interpola(x, xs, ys):
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    for i in range(1, len(xs)):
+        if x <= xs[i]:
+            if xs[i] == xs[i - 1]:
+                return ys[i]
+            return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1])
+    return ys[-1]
+
+
+def lluvia_prob(coef, h, litros, pa):
+    """Probabilidad (0-1) de 1 l/m² o más con el horizonte h; None si ese horizonte no da cifra."""
+    H = coef["horizontes"].get(str(h))
+    if not H or len(litros) < coef["min_modelos"]:
+        return None
+    if pa is not None and H.get("aprobado"):
+        c = H["con_aemet"]
+    elif pa is None and H.get("aprobado") and H.get("aprobado_sin_aemet"):
+        c = H["sin_aemet"]
+    else:
+        return None
+    var = {"votos": sum(1 for v in litros if v >= 1) / len(litros), "lmed": math.log1p(sum(litros) / len(litros)),
+           "lmax": math.log1p(max(litros))}
+    z = c["b0"] + sum(c[k] * var[k] for k in var)
+    if "pa" in c:
+        z += c["pa"] * pa / 100
+    p = 1 / (1 + math.exp(-z))
+    iso = c.get("isotonica")
+    return interpola(p, iso["x"], iso["y"]) if iso else p
+
+
+def lluvia_margen(coef, mediana):
+    L = coef["litros"]
+    if not L.get("con_margen"):
+        return None, None
+    for t in L["tramos"]:
+        if mediana >= t["desde"] and (t["hasta"] is None or mediana < t["hasta"]):
+            return red(t["p10"] * 10), red(t["p90"] * 10)
+    return None, None
+
+
+def lluvia_previsto(modelos_j, pred_j, hoy, ahora, frescura):
+    """{ine: [ {"m": {modelo: litros}, "a": prob. AEMET} por día ]}."""
+    out = {}
+
+    def fila(ine):
+        return out.setdefault(ine, [{"m": {}, "a": None} for _ in range(DIAS_PREV)])
+
+    if modelos_j:
+        info = modelos_j.get("modelos") or {}
+        for mo in LL_MOD:
+            r = momento((info.get(mo) or {}).get("run"))
+            if r is None or not timedelta(0) <= ahora - r <= timedelta(hours=frescura["modelos"]):
+                continue
+            for ine, x in (modelos_j.get("municipios") or {}).items():
+                s = (x or {}).get(mo)
+                if not s or not s.get("f"):
+                    continue
+                try:
+                    f0 = date.fromisoformat(s["f"])
+                except ValueError:
+                    continue
+                ll = s.get("ll") or []
+                for k in range(DIAS_PREV):
+                    i = (hoy + timedelta(days=k) - f0).days
+                    v = num(ll[i]) if 0 <= i < len(ll) else None
+                    if v is not None:
+                        fila(ine)[k]["m"][mo] = v
+    if pred_j:
+        for ine, x in (pred_j.get("municipios") or {}).items():
+            d = (x or {}).get("d") or {}
+            e = momento(d.get("elab"))
+            if e is None or not timedelta(0) <= ahora - e <= timedelta(hours=frescura["aemet"]):
+                continue
+            for dd in d.get("dias") or []:
+                try:
+                    k = (date.fromisoformat(dd.get("f")) - hoy).days
+                except (ValueError, TypeError):
+                    continue
+                v = num(dd.get("pp"))
+                if 0 <= k < DIAS_PREV and v is not None and v <= 100:
+                    fila(ine)[k]["a"] = int(v)
+    return out
+
+
+def lluvia_dia(coef, dia, k):
+    """[prob, litros×10, mínimo×10, máximo×10, AEMET, modelos con 1 l, modelos] de un día."""
+    lit = list(dia["m"].values())
+    n, votos = len(lit), sum(1 for v in lit if v >= 1)
+    p = lluvia_prob(coef, coef["hoy_usa_horizonte"] if k == 0 else k, lit, dia["a"])
+    if p is None:                                    # sin cifra nuestra: tampoco litros
+        return [None, None, None, None, dia["a"], votos if n else None, n]
+    o = sorted(lit)
+    med = (o[(n - 1) // 2] + o[n // 2]) / 2
+    lo, hi = lluvia_margen(coef, med)
+    return [red(p * 100), red(med * 10), lo, hi, dia["a"], votos, n]
+
+
+def lluvia_tabla(pares, algo=False):
+    """pares [(probabilidad %, litros×10)] en seis tramos."""
+    out = []
+    for nombre, a, b in LL_TRAMOS:
+        q = [(p, mm) for p, mm in pares if a <= p < b]
+        n = len(q)
+        t = {"tramo": nombre, "casos": n,
+             "dicho": round(sum(p for p, _ in q) / n, 1) if n else None,
+             "llovio": round(100 * sum(mm >= 10 for _, mm in q) / n, 1) if n else None}
+        if algo:
+            t["llovio_algo"] = round(100 * sum(mm >= 1 for _, mm in q) / n, 1) if n else None
+        out.append(t)
+    return out
+
+
+def lluvia_estado(coef, hists, ref, hoy):
+    """La clave "lluvia" de estado.json. Cuenta un municipio por pluviómetro (el más cercano), como la prueba."""
+    uno = {}
+    for ine, (est, km, _) in sorted(ref.items(), key=lambda x: (x[1][1], x[0])):
+        uno.setdefault(est, ine)
+    dias = []                                        # (fecha, prob, AEMET, medido×10)
+    for ine in uno.values():
+        for f, q in ((hists.get(ine[:2]) or {}).get("m", {}).get(ine) or {}).items():
+            if q[0] is not None and q[1] is not None and q[3] is not None:
+                dias.append((f, q[0], q[1], q[3]))
+    for ventana in LL_VENTANAS:
+        corte = (hoy - timedelta(days=ventana)).isoformat()
+        v = [x for x in dias if x[0] >= corte]
+        alto = [x for x in v if x[1] >= 70]
+        if len(alto) >= LL_CASOS70:
+            break
+    ok = not (len(alto) >= LL_CASOS70 and 100 * sum(x[3] >= 10 for x in alto) / len(alto) < LL_MIN70)
+    sal = {"periodo": coef["periodo"], "casos": {h: coef["horizontes"][h]["con_aemet"]["casos"] for h in coef["horizontes"]},
+           "horizontes_aprobados": coef["horizontes_aprobados"], "ok": ok}
+    fechas = sorted({x[0] for x in v})
+    if len(fechas) >= LL_DIAS_PROPIOS or not ok:
+        sal.update({"prueba": False, "ventana": ventana, "desde": fechas[0], "hasta": fechas[-1], "dias": len(fechas), "n": len(v),
+                    "tabla": lluvia_tabla([(x[1], x[3]) for x in v]),
+                    "tabla_aemet": lluvia_tabla([(x[2], x[3]) for x in v], algo=True)})
+    else:
+        r = coef["prueba"][sorted(coef["prueba"])[-1]]["1"]
+        ae = [dict(a, llovio_algo=b["llovio"]) for a, b in zip(r["tabla_aemet_1l"], r["tabla_aemet_algo"])]
+        sal.update({"prueba": True, "ventana": None, "desde": r["prueba"]["desde"], "hasta": r["prueba"]["hasta"],
+                    "dias": r["prueba"]["dias"], "n": r["prueba"]["casos"], "tabla": r["tabla_nuestra"], "tabla_aemet": ae,
+                    "dias_propios": len(fechas)})
+    return sal
+
+
+def lluvia(salidas, entradas, hoy, ahora):
+    """Devuelve ({prov: {ine: claves nuevas}}, {prov: histórico}, estado) o None si no hay ajuste. No toca `salidas`."""
+    coef = leer(LL_COEF)
+    if not coef:
+        log("Sin", LL_COEF, "→ sin lluvia.")
+        return None
+    ref = leer(LL_REF) or {}
+    med_j = (web("lluvias_municipios.json") if ref else None) or {}
+    ids, med = med_j.get("ids") or {}, med_j.get("municipios") or {}
+    ayer_f, hoy_f = med_j.get("fecha"), med_j.get("hoy_fecha")
+    manana = (hoy + timedelta(days=1)).isoformat()
+    limite = (hoy - timedelta(days=LL_GUARDA)).isoformat()
+    extra, hists, nuevos = {}, {}, {}
+    for p, sal in salidas.items():
+        prev = lluvia_previsto(entradas[p][0], entradas[p][1], hoy, ahora, coef["frescura_h"])
+        extra[p] = {}
+        for ine in sal:
+            if ine in prev:
+                extra[p][ine] = {"l": [lluvia_dia(coef, prev[ine][k], k) for k in range(DIAS_PREV)]}
+        mios = [i for i in ref if i[:2] == p]
+        if not mios:
+            continue
+        ruta = os.path.join(LL_HIST, p + ".json")
+        h = leer(ruta)
+        if h is None and os.path.exists(ruta):
+            log("  histórico de lluvia ilegible, no se toca:", ruta)
+            continue
+        m = (h or {}).get("m") or {}
+        for ine in mios:
+            s = m.get(ine) or {}
+            x = prev.get(ine)
+            if x:                                    # lo dicho para mañana: vale la última pasada del día
+                q = lluvia_dia(coef, x[1], 1)
+                if q[0] is not None:
+                    s[manana] = [q[0], q[4], [red(x[1]["m"][mo] * 10) if mo in x[1]["m"] else None for mo in LL_MOD],
+                                 s.get(manana, [None] * 4)[3]]
+            y = med.get(ine)
+            if y and ids.get(y.get("est")) == ref[ine][0]:
+                v, horas = num(y.get("dia")), num(y.get("dia_h"))
+                if ayer_f in s and v is not None and horas is not None and horas >= 22:
+                    s[ayer_f][3] = red(v * 10)       # se vuelve a leer en cada pasada: la cifra se corrige
+                v, horas = num(y.get("hoy")), num(y.get("hoy_h"))
+                if hoy_f == hoy.isoformat() and v is not None and v >= 1 and horas is not None and ine in extra[p]:
+                    extra[p][ine]["lh"] = [red(v * 10), int(horas)]
+            s = {f: s[f] for f in sorted(s) if f >= limite}
+            if s:
+                m[ine] = s
+                u = [[f, q[3], q[0], q[1]] for f, q in sorted(s.items(), reverse=True) if q[3] is not None][:7]
+                if u and ine in extra[p]:
+                    extra[p][ine]["lu"] = u
+        nuevos[p] = {"v": 1, "columnas": ["prob", "aemet", "litros_x10 " + " ".join(LL_MOD), "medido_x10"], "m": m}
+        hists[p] = nuevos[p]
+    estado = lluvia_estado(coef, hists, ref, hoy)
+    if not estado["ok"]:
+        log("Lluvia: la vigilancia no se cumple; no se escribe \"l\".")
+        for d in extra.values():
+            for x in d.values():
+                x.pop("l", None)
+    return extra, nuevos, estado
+
+
 # ───────────────────────── principal ─────────────────────────
 def main():
     ahora = ahora_utc()
@@ -364,10 +595,12 @@ def main():
     # 4. lo previsto para hoy y los días siguientes
     tot = {"municipios": 0, "tramo1": 0, "tramo2": 0, "con_marcador": 0, "sin_cifra_hoy": 0, "fuentes": {}}
     salidas = {}
+    entradas = {}
     for p in PROVINCIAS:
         if p not in hists:
             continue
-        prev = previsto(web("modelos/%s.json" % p), web("prediccion/%s.json" % p), hoy, ahora)
+        entradas[p] = (web("modelos/%s.json" % p), web("prediccion/%s.json" % p))
+        prev = previsto(entradas[p][0], entradas[p][1], hoy, ahora)
         sal = {}
         for ine, x in mun.items():
             if x["prov"] != p or ine not in prev:
@@ -459,6 +692,15 @@ def main():
         log("Solo %d municipios con cifra: no se escribe nada y queda lo anterior." % tot["municipios"])
         return 1
     gen_txt = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
+    ll = None
+    try:
+        ll = lluvia(salidas, entradas, hoy, ahora)
+    except Exception as e:                               # noqa: BLE001 — un fallo de la lluvia nunca rompe la temperatura
+        log("FALLO EN LA LLUVIA (la temperatura sigue):", type(e).__name__, e)
+    if ll:
+        for p, d in ll[0].items():
+            for ine, x in d.items():
+                salidas[p][ine].update(x)
     for p, sal in salidas.items():
         escribir(os.path.join(SALIDA, p + ".json"),
                  {"v": 1, "gen": gen_txt, "prov": p, "hoy": hoy.isoformat(), "medido_hasta": (d0 + timedelta(days=ultimo_med)).isoformat(), "m": sal})
@@ -470,8 +712,16 @@ def main():
                              "aemet": [red(esp["aemet"][j] / esp["nn"][j]) if esp["nn"][j] else None for j in (0, 1)]},
               "sesgo_general": {mo: [red(g_hoy[j][mo][0]) if g_hoy[j].get(mo) else None for j in (0, 1)] for mo in MODELOS},
               "margen_general": [red(Z80 * s) if s else None for s in sd_gen]}
-    escribir(os.path.join(SALIDA, "estado.json"), estado)
     log(json.dumps(estado, ensure_ascii=False))
+    if ll:
+        estado["lluvia"] = ll[2]
+        try:
+            for p, h in ll[1].items():
+                escribir(os.path.join(LL_HIST, p + ".json"), h)
+        except Exception as e:                           # noqa: BLE001
+            log("FALLO al guardar el histórico de lluvia:", type(e).__name__, e)
+        log("Lluvia: %d municipios, ok=%s, prueba=%s" % (sum("l" in x for d in ll[0].values() for x in d.values()), ll[2]["ok"], ll[2]["prueba"]))
+    escribir(os.path.join(SALIDA, "estado.json"), estado)
     return 0
 
 

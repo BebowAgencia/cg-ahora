@@ -1,0 +1,1712 @@
+{
+ "version": "1.0.0",
+ "generado": "2026-12-27",
+ "umbral_mm": 1,
+ "medido": "«dia» de la última captura de lluvias_municipios.json con esa «fecha», 22 h o más y mismo indicativo",
+ "formula": "p = 1/(1+exp(-(b0 + suma(coef*variable)))); después, si hay isotonica, interpolación lineal en (x,y) con los extremos fijos",
+ "variables": {
+  "votos": "modelos con 1 l o más / modelos con dato",
+  "lmed": "ln(1+media de litros)",
+  "lmax": "ln(1+máximo de litros)",
+  "pa": "probabilidad de AEMET/100"
+ },
+ "min_modelos": 2,
+ "frescura_h": {
+  "modelos": 36,
+  "aemet": 30
+ },
+ "hoy_usa_horizonte": 1,
+ "periodo": {
+  "desde": "2026-10-20",
+  "hasta": "2026-12-24",
+  "dias": 66,
+  "municipios": 411
+ },
+ "horizontes": {
+  "1": {
+   "aprobado": true,
+   "aprobado_sin_aemet": false,
+   "con_aemet": {
+    "b0": -5.008438,
+    "votos": 0.571334,
+    "lmed": 2.388934,
+    "lmax": -0.245917,
+    "pa": 2.627715,
+    "isotonica": null,
+    "casos": 17384
+   },
+   "sin_aemet": {
+    "b0": -4.12565,
+    "votos": 2.050137,
+    "lmed": 0.811032,
+    "lmax": 1.220997,
+    "isotonica": {
+     "x": [
+      0.015896,
+      0.017963,
+      0.018529,
+      0.020396,
+      0.021319,
+      0.022827,
+      0.023714,
+      0.024901,
+      0.026322,
+      0.029238,
+      0.034862,
+      0.039617,
+      0.075359,
+      0.102718,
+      0.113138,
+      0.147341,
+      0.177965,
+      0.184108,
+      0.200217,
+      0.226263,
+      0.253776,
+      0.283862,
+      0.320991,
+      0.396893,
+      0.456707,
+      0.460937,
+      0.479162,
+      0.498044,
+      0.555509,
+      0.611478,
+      0.63737,
+      0.668415,
+      0.724227,
+      0.784927,
+      0.79944,
+      0.809119,
+      0.840683,
+      0.865528,
+      0.868513,
+      0.881443,
+      0.903128,
+      0.915976,
+      0.932042,
+      0.94916,
+      0.955666,
+      0.970416,
+      0.987401,
+      0.99473,
+      0.997915
+     ],
+     "y": [
+      0.00178,
+      0.005626,
+      0.021277,
+      0.023256,
+      0.033333,
+      0.035714,
+      0.038462,
+      0.042071,
+      0.046512,
+      0.057315,
+      0.057851,
+      0.061224,
+      0.130258,
+      0.161765,
+      0.18932,
+      0.2,
+      0.214286,
+      0.222222,
+      0.223529,
+      0.264706,
+      0.29697,
+      0.4,
+      0.40107,
+      0.455331,
+      0.48,
+      0.5,
+      0.523438,
+      0.571429,
+      0.576923,
+      0.583333,
+      0.638158,
+      0.644444,
+      0.692683,
+      0.713333,
+      0.75,
+      0.765766,
+      0.788462,
+      0.818182,
+      0.84,
+      0.852217,
+      0.892308,
+      0.894737,
+      0.916865,
+      0.938144,
+      0.949153,
+      0.964,
+      0.98627,
+      0.994709,
+      1.0
+     ]
+    },
+    "casos": 19091
+   }
+  },
+  "2": {
+   "aprobado": true,
+   "aprobado_sin_aemet": true,
+   "con_aemet": {
+    "b0": -5.075172,
+    "votos": 0.399539,
+    "lmed": 1.837112,
+    "lmax": 0.192284,
+    "pa": 2.854294,
+    "isotonica": null,
+    "casos": 17198
+   },
+   "sin_aemet": {
+    "b0": -4.032006,
+    "votos": 1.933921,
+    "lmed": 0.840351,
+    "lmax": 1.174565,
+    "isotonica": null,
+    "casos": 18903
+   }
+  },
+  "3": {
+   "aprobado": true,
+   "aprobado_sin_aemet": true,
+   "con_aemet": {
+    "b0": -4.818181,
+    "votos": 0.595023,
+    "lmed": 1.522019,
+    "lmax": 0.229514,
+    "pa": 2.755367,
+    "isotonica": null,
+    "casos": 17012
+   },
+   "sin_aemet": {
+    "b0": -3.871448,
+    "votos": 2.100186,
+    "lmed": 0.81042,
+    "lmax": 0.917351,
+    "isotonica": null,
+    "casos": 18717
+   }
+  },
+  "4": {
+   "aprobado": false,
+   "aprobado_sin_aemet": false,
+   "con_aemet": {
+    "b0": -4.466246,
+    "votos": 0.972,
+    "lmed": 1.366378,
+    "lmax": -0.010442,
+    "pa": 2.827438,
+    "isotonica": {
+     "x": [
+      0.01136,
+      0.01136,
+      0.011384,
+      0.013745,
+      0.018141,
+      0.024895,
+      0.031077,
+      0.039467,
+      0.045378,
+      0.049194,
+      0.052728,
+      0.05949,
+      0.07095,
+      0.088241,
+      0.108653,
+      0.125532,
+      0.162942,
+      0.198621,
+      0.204788,
+      0.214977,
+      0.229674,
+      0.247993,
+      0.271166,
+      0.282276,
+      0.284565,
+      0.301511,
+      0.350089,
+      0.416871,
+      0.45503,
+      0.463274,
+      0.480664,
+      0.51663,
+      0.553306,
+      0.584349,
+      0.625319,
+      0.654004,
+      0.656556,
+      0.662939,
+      0.717521,
+      0.789326,
+      0.833001,
+      0.852462,
+      0.863007,
+      0.869767,
+      0.873942,
+      0.884352,
+      0.901533,
+      0.923116,
+      0.933288,
+      0.945017,
+      0.970738,
+      0.987473
+     ],
+     "y": [
+      0.0,
+      0.001412,
+      0.001556,
+      0.0059,
+      0.017798,
+      0.02268,
+      0.033531,
+      0.04662,
+      0.055046,
+      0.062802,
+      0.067797,
+      0.094708,
+      0.115226,
+      0.117021,
+      0.145669,
+      0.176796,
+      0.1875,
+      0.205128,
+      0.210526,
+      0.214286,
+      0.221154,
+      0.236842,
+      0.277778,
+      0.285714,
+      0.333333,
+      0.337143,
+      0.371105,
+      0.375,
+      0.486111,
+      0.5,
+      0.532468,
+      0.534722,
+      0.553459,
+      0.577236,
+      0.603636,
+      0.647059,
+      0.666667,
+      0.696429,
+      0.713781,
+      0.761155,
+      0.806324,
+      0.833333,
+      0.837607,
+      0.846154,
+      0.855263,
+      0.875,
+      0.90099,
+      0.905109,
+      0.916667,
+      0.933824,
+      0.980132,
+      1.0
+     ]
+    },
+    "casos": 16819
+   },
+   "sin_aemet": {
+    "b0": -3.576795,
+    "votos": 2.279844,
+    "lmed": 0.864342,
+    "lmax": 0.61492,
+    "isotonica": {
+     "x": [
+      0.027204,
+      0.027204,
+      0.027204,
+      0.027204,
+      0.027204,
+      0.028167,
+      0.029603,
+      0.030814,
+      0.035386,
+      0.04206,
+      0.044813,
+      0.045238,
+      0.045803,
+      0.047077,
+      0.073978,
+      0.122094,
+      0.167252,
+      0.218026,
+      0.252394,
+      0.289155,
+      0.304627,
+      0.34646,
+      0.382127,
+      0.403725,
+      0.46158,
+      0.502158,
+      0.511185,
+      0.530188,
+      0.574858,
+      0.610159,
+      0.631872,
+      0.657348,
+      0.738279,
+      0.805964,
+      0.814723,
+      0.824244,
+      0.835123,
+      0.849483,
+      0.866925,
+      0.890959,
+      0.907529,
+      0.908664,
+      0.923991,
+      0.940023,
+      0.943264,
+      0.947519,
+      0.952505,
+      0.956259,
+      0.961536,
+      0.976073,
+      0.98982
+     ],
+     "y": [
+      0.0,
+      0.004481,
+      0.005483,
+      0.006711,
+      0.007331,
+      0.008817,
+      0.027397,
+      0.041369,
+      0.05466,
+      0.067864,
+      0.078431,
+      0.081081,
+      0.093023,
+      0.107383,
+      0.115476,
+      0.142857,
+      0.212744,
+      0.25,
+      0.300216,
+      0.333333,
+      0.35,
+      0.39172,
+      0.45,
+      0.454545,
+      0.468085,
+      0.538462,
+      0.544118,
+      0.551724,
+      0.607595,
+      0.628571,
+      0.628866,
+      0.711864,
+      0.730455,
+      0.742857,
+      0.767123,
+      0.798077,
+      0.809524,
+      0.827751,
+      0.838926,
+      0.840426,
+      0.857143,
+      0.875,
+      0.883803,
+      0.894737,
+      0.909091,
+      0.913043,
+      0.926829,
+      0.944444,
+      0.954545,
+      0.971888,
+      1.0
+     ]
+    },
+    "casos": 18529
+   }
+  }
+ },
+ "horizontes_aprobados": [
+  1,
+  2,
+  3
+ ],
+ "litros": {
+  "con_margen": true,
+  "variable": "mediana de los litros de los modelos",
+  "tramos": [
+   {
+    "tramo": "menos de 2",
+    "desde": 0,
+    "hasta": 2,
+    "casos": 4768,
+    "p10": 1.0,
+    "medido_mediana": 2.6,
+    "p90": 9.4
+   },
+   {
+    "tramo": "de 2 a 5",
+    "desde": 2,
+    "hasta": 5,
+    "casos": 4410,
+    "p10": 1.4,
+    "medido_mediana": 4.0,
+    "p90": 12.6
+   },
+   {
+    "tramo": "de 5 a 15",
+    "desde": 5,
+    "hasta": 15,
+    "casos": 4927,
+    "p10": 2.4,
+    "medido_mediana": 8.4,
+    "p90": 22.6
+   },
+   {
+    "tramo": "más de 15",
+    "desde": 15,
+    "hasta": null,
+    "casos": 1964,
+    "p10": 9.0,
+    "medido_mediana": 22.2,
+    "p90": 45.2
+   }
+  ],
+  "casos": 16069,
+  "dentro_en_prueba_pct": {
+   "2026-12-05": 85.6,
+   "2026-11-30": 85.2
+  }
+ },
+ "prueba": {
+  "2026-12-05": {
+   "1": {
+    "ajuste": {
+     "casos": 10237,
+     "dias": 47,
+     "desde": "2026-10-20",
+     "hasta": "2026-12-05"
+    },
+    "prueba": {
+     "casos": 7147,
+     "dias": 19,
+     "desde": "2026-12-06",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 24.6,
+     "llovio_algo_pct": 35.4
+    },
+    "brier_nuestra": 0.0472,
+    "brier_sin_aemet": 0.0491,
+    "brier_aemet_1l": 0.1352,
+    "brier_aemet_algo": 0.1237,
+    "brier_solo_votos": 0.0535,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1896,
+     "brier_de_la_prueba": 0.1857
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 4584,
+      "dicho": 1.4,
+      "llovio": 0.9
+     },
+     {
+      "tramo": "10-30",
+      "casos": 583,
+      "dicho": 18.6,
+      "llovio": 16.5
+     },
+     {
+      "tramo": "30-50",
+      "casos": 259,
+      "dicho": 39.5,
+      "llovio": 37.8
+     },
+     {
+      "tramo": "50-70",
+      "casos": 323,
+      "dicho": 60.4,
+      "llovio": 69.7
+     },
+     {
+      "tramo": "70-90",
+      "casos": 648,
+      "dicho": 81.6,
+      "llovio": 86.4
+     },
+     {
+      "tramo": "90-100",
+      "casos": 750,
+      "dicho": 95.4,
+      "llovio": 98.5
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 3647,
+      "dicho": 0.2,
+      "llovio": 0.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 343,
+      "dicho": 16.4,
+      "llovio": 1.7
+     },
+     {
+      "tramo": "30-50",
+      "casos": 246,
+      "dicho": 37.7,
+      "llovio": 4.9
+     },
+     {
+      "tramo": "50-70",
+      "casos": 218,
+      "dicho": 58.5,
+      "llovio": 8.3
+     },
+     {
+      "tramo": "70-90",
+      "casos": 314,
+      "dicho": 77.9,
+      "llovio": 10.8
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2379,
+      "dicho": 99.1,
+      "llovio": 70.8
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 3647,
+      "dicho": 0.2,
+      "llovio": 6.9
+     },
+     {
+      "tramo": "10-30",
+      "casos": 343,
+      "dicho": 16.4,
+      "llovio": 15.5
+     },
+     {
+      "tramo": "30-50",
+      "casos": 246,
+      "dicho": 37.7,
+      "llovio": 17.9
+     },
+     {
+      "tramo": "50-70",
+      "casos": 218,
+      "dicho": 58.5,
+      "llovio": 28.0
+     },
+     {
+      "tramo": "70-90",
+      "casos": 314,
+      "dicho": 77.9,
+      "llovio": 32.5
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2379,
+      "dicho": 99.1,
+      "llovio": 84.7
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1398,
+      "llovio_de_cada_10": 9.3
+     },
+     "aemet_1l": {
+      "casos": 2693,
+      "llovio_de_cada_10": 6.4
+     },
+     "aemet_algo": {
+      "casos": 2693,
+      "llovio_de_cada_10": 7.9
+     }
+    }
+   },
+   "2": {
+    "ajuste": {
+     "casos": 10137,
+     "dias": 47,
+     "desde": "2026-10-20",
+     "hasta": "2026-12-05"
+    },
+    "prueba": {
+     "casos": 7061,
+     "dias": 19,
+     "desde": "2026-12-06",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 24.9,
+     "llovio_algo_pct": 35.7
+    },
+    "brier_nuestra": 0.0498,
+    "brier_sin_aemet": 0.0532,
+    "brier_aemet_1l": 0.1253,
+    "brier_aemet_algo": 0.1192,
+    "brier_solo_votos": 0.0601,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1921,
+     "brier_de_la_prueba": 0.1871
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 4465,
+      "dicho": 1.4,
+      "llovio": 0.9
+     },
+     {
+      "tramo": "10-30",
+      "casos": 538,
+      "dicho": 18.4,
+      "llovio": 17.8
+     },
+     {
+      "tramo": "30-50",
+      "casos": 312,
+      "dicho": 39.7,
+      "llovio": 32.7
+     },
+     {
+      "tramo": "50-70",
+      "casos": 378,
+      "dicho": 60.6,
+      "llovio": 63.2
+     },
+     {
+      "tramo": "70-90",
+      "casos": 854,
+      "dicho": 81.4,
+      "llovio": 90.5
+     },
+     {
+      "tramo": "90-100",
+      "casos": 514,
+      "dicho": 94.6,
+      "llovio": 99.0
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 3466,
+      "dicho": 0.3,
+      "llovio": 0.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 466,
+      "dicho": 16.6,
+      "llovio": 2.1
+     },
+     {
+      "tramo": "30-50",
+      "casos": 254,
+      "dicho": 37.4,
+      "llovio": 3.9
+     },
+     {
+      "tramo": "50-70",
+      "casos": 291,
+      "dicho": 58.1,
+      "llovio": 10.3
+     },
+     {
+      "tramo": "70-90",
+      "casos": 448,
+      "dicho": 78.3,
+      "llovio": 26.3
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2136,
+      "dicho": 98.5,
+      "llovio": 74.3
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 3466,
+      "dicho": 0.3,
+      "llovio": 7.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 466,
+      "dicho": 16.6,
+      "llovio": 12.2
+     },
+     {
+      "tramo": "30-50",
+      "casos": 254,
+      "dicho": 37.4,
+      "llovio": 21.3
+     },
+     {
+      "tramo": "50-70",
+      "casos": 291,
+      "dicho": 58.1,
+      "llovio": 28.2
+     },
+     {
+      "tramo": "70-90",
+      "casos": 448,
+      "dicho": 78.3,
+      "llovio": 46.4
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2136,
+      "dicho": 98.5,
+      "llovio": 87.4
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1368,
+      "llovio_de_cada_10": 9.4
+     },
+     "aemet_1l": {
+      "casos": 2584,
+      "llovio_de_cada_10": 6.6
+     },
+     "aemet_algo": {
+      "casos": 2584,
+      "llovio_de_cada_10": 8.0
+     }
+    }
+   },
+   "3": {
+    "ajuste": {
+     "casos": 10037,
+     "dias": 47,
+     "desde": "2026-10-20",
+     "hasta": "2026-12-05"
+    },
+    "prueba": {
+     "casos": 6975,
+     "dias": 19,
+     "desde": "2026-12-06",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 25.2,
+     "llovio_algo_pct": 36.0
+    },
+    "brier_nuestra": 0.0581,
+    "brier_sin_aemet": 0.0566,
+    "brier_aemet_1l": 0.1261,
+    "brier_aemet_algo": 0.1221,
+    "brier_solo_votos": 0.0656,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1948,
+     "brier_de_la_prueba": 0.1887
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 4337,
+      "dicho": 1.5,
+      "llovio": 1.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 618,
+      "dicho": 19.1,
+      "llovio": 20.1
+     },
+     {
+      "tramo": "30-50",
+      "casos": 333,
+      "dicho": 39.2,
+      "llovio": 38.7
+     },
+     {
+      "tramo": "50-70",
+      "casos": 378,
+      "dicho": 60.6,
+      "llovio": 66.1
+     },
+     {
+      "tramo": "70-90",
+      "casos": 911,
+      "dicho": 81.1,
+      "llovio": 89.1
+     },
+     {
+      "tramo": "90-100",
+      "casos": 398,
+      "dicho": 94.4,
+      "llovio": 98.5
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 3181,
+      "dicho": 0.5,
+      "llovio": 0.1
+     },
+     {
+      "tramo": "10-30",
+      "casos": 604,
+      "dicho": 15.8,
+      "llovio": 3.0
+     },
+     {
+      "tramo": "30-50",
+      "casos": 396,
+      "dicho": 38.2,
+      "llovio": 8.8
+     },
+     {
+      "tramo": "50-70",
+      "casos": 396,
+      "dicho": 57.8,
+      "llovio": 33.6
+     },
+     {
+      "tramo": "70-90",
+      "casos": 512,
+      "dicho": 79.1,
+      "llovio": 34.2
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1886,
+      "dicho": 97.7,
+      "llovio": 74.1
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 3181,
+      "dicho": 0.5,
+      "llovio": 6.6
+     },
+     {
+      "tramo": "10-30",
+      "casos": 604,
+      "dicho": 15.8,
+      "llovio": 12.3
+     },
+     {
+      "tramo": "30-50",
+      "casos": 396,
+      "dicho": 38.2,
+      "llovio": 26.0
+     },
+     {
+      "tramo": "50-70",
+      "casos": 396,
+      "dicho": 57.8,
+      "llovio": 52.5
+     },
+     {
+      "tramo": "70-90",
+      "casos": 512,
+      "dicho": 79.1,
+      "llovio": 58.8
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1886,
+      "dicho": 97.7,
+      "llovio": 85.6
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1309,
+      "llovio_de_cada_10": 9.2
+     },
+     "aemet_1l": {
+      "casos": 2398,
+      "llovio_de_cada_10": 6.6
+     },
+     "aemet_algo": {
+      "casos": 2398,
+      "llovio_de_cada_10": 8.0
+     }
+    }
+   },
+   "4": {
+    "ajuste": {
+     "casos": 9930,
+     "dias": 47,
+     "desde": "2026-10-20",
+     "hasta": "2026-12-05"
+    },
+    "prueba": {
+     "casos": 6889,
+     "dias": 19,
+     "desde": "2026-12-06",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 25.5,
+     "llovio_algo_pct": 36.3
+    },
+    "brier_nuestra": 0.0797,
+    "brier_sin_aemet": 0.0817,
+    "brier_aemet_1l": 0.1257,
+    "brier_aemet_algo": 0.1311,
+    "brier_solo_votos": 0.0793,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1979,
+     "brier_de_la_prueba": 0.1902
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 4424,
+      "dicho": 1.2,
+      "llovio": 3.4
+     },
+     {
+      "tramo": "10-30",
+      "casos": 551,
+      "dicho": 16.7,
+      "llovio": 27.0
+     },
+     {
+      "tramo": "30-50",
+      "casos": 436,
+      "dicho": 36.6,
+      "llovio": 43.1
+     },
+     {
+      "tramo": "50-70",
+      "casos": 598,
+      "dicho": 59.4,
+      "llovio": 75.3
+     },
+     {
+      "tramo": "70-90",
+      "casos": 617,
+      "dicho": 78.6,
+      "llovio": 90.6
+     },
+     {
+      "tramo": "90-100",
+      "casos": 263,
+      "dicho": 94.6,
+      "llovio": 99.6
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 2865,
+      "dicho": 0.8,
+      "llovio": 0.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 889,
+      "dicho": 15.8,
+      "llovio": 6.5
+     },
+     {
+      "tramo": "30-50",
+      "casos": 457,
+      "dicho": 38.3,
+      "llovio": 17.3
+     },
+     {
+      "tramo": "50-70",
+      "casos": 471,
+      "dicho": 57.9,
+      "llovio": 33.3
+     },
+     {
+      "tramo": "70-90",
+      "casos": 579,
+      "dicho": 78.2,
+      "llovio": 34.0
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1628,
+      "dicho": 97.3,
+      "llovio": 77.5
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 2865,
+      "dicho": 0.8,
+      "llovio": 7.1
+     },
+     {
+      "tramo": "10-30",
+      "casos": 889,
+      "dicho": 15.8,
+      "llovio": 18.4
+     },
+     {
+      "tramo": "30-50",
+      "casos": 457,
+      "dicho": 38.3,
+      "llovio": 32.8
+     },
+     {
+      "tramo": "50-70",
+      "casos": 471,
+      "dicho": 57.9,
+      "llovio": 51.0
+     },
+     {
+      "tramo": "70-90",
+      "casos": 579,
+      "dicho": 78.2,
+      "llovio": 52.0
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1628,
+      "dicho": 97.3,
+      "llovio": 88.6
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 880,
+      "llovio_de_cada_10": 9.3
+     },
+     "aemet_1l": {
+      "casos": 2207,
+      "llovio_de_cada_10": 6.6
+     },
+     "aemet_algo": {
+      "casos": 2207,
+      "llovio_de_cada_10": 7.9
+     }
+    }
+   }
+  },
+  "2026-11-30": {
+   "1": {
+    "ajuste": {
+     "casos": 8622,
+     "dias": 42,
+     "desde": "2026-10-20",
+     "hasta": "2026-11-30"
+    },
+    "prueba": {
+     "casos": 8762,
+     "dias": 24,
+     "desde": "2026-12-01",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 20.4,
+     "llovio_algo_pct": 31.0
+    },
+    "brier_nuestra": 0.042,
+    "brier_sin_aemet": 0.044,
+    "brier_aemet_1l": 0.1277,
+    "brier_aemet_algo": 0.1308,
+    "brier_solo_votos": 0.0482,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1626,
+     "brier_de_la_prueba": 0.1625
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 6088,
+      "dicho": 1.5,
+      "llovio": 1.0
+     },
+     {
+      "tramo": "10-30",
+      "casos": 654,
+      "dicho": 18.7,
+      "llovio": 15.3
+     },
+     {
+      "tramo": "30-50",
+      "casos": 280,
+      "dicho": 39.4,
+      "llovio": 35.0
+     },
+     {
+      "tramo": "50-70",
+      "casos": 327,
+      "dicho": 60.4,
+      "llovio": 68.5
+     },
+     {
+      "tramo": "70-90",
+      "casos": 654,
+      "dicho": 81.6,
+      "llovio": 85.6
+     },
+     {
+      "tramo": "90-100",
+      "casos": 759,
+      "dicho": 95.3,
+      "llovio": 98.4
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 4796,
+      "dicho": 0.3,
+      "llovio": 0.3
+     },
+     {
+      "tramo": "10-30",
+      "casos": 500,
+      "dicho": 16.2,
+      "llovio": 2.2
+     },
+     {
+      "tramo": "30-50",
+      "casos": 339,
+      "dicho": 37.5,
+      "llovio": 3.8
+     },
+     {
+      "tramo": "50-70",
+      "casos": 287,
+      "dicho": 58.6,
+      "llovio": 7.7
+     },
+     {
+      "tramo": "70-90",
+      "casos": 384,
+      "dicho": 77.7,
+      "llovio": 10.2
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2456,
+      "dicho": 99.0,
+      "llovio": 68.9
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 4796,
+      "dicho": 0.3,
+      "llovio": 7.8
+     },
+     {
+      "tramo": "10-30",
+      "casos": 500,
+      "dicho": 16.2,
+      "llovio": 13.8
+     },
+     {
+      "tramo": "30-50",
+      "casos": 339,
+      "dicho": 37.5,
+      "llovio": 15.3
+     },
+     {
+      "tramo": "50-70",
+      "casos": 287,
+      "dicho": 58.6,
+      "llovio": 25.4
+     },
+     {
+      "tramo": "70-90",
+      "casos": 384,
+      "dicho": 77.7,
+      "llovio": 29.9
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2456,
+      "dicho": 99.0,
+      "llovio": 82.7
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1413,
+      "llovio_de_cada_10": 9.2
+     },
+     "aemet_1l": {
+      "casos": 2840,
+      "llovio_de_cada_10": 6.1
+     },
+     "aemet_algo": {
+      "casos": 2840,
+      "llovio_de_cada_10": 7.6
+     }
+    }
+   },
+   "2": {
+    "ajuste": {
+     "casos": 8522,
+     "dias": 42,
+     "desde": "2026-10-20",
+     "hasta": "2026-11-30"
+    },
+    "prueba": {
+     "casos": 8676,
+     "dias": 24,
+     "desde": "2026-12-01",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 20.6,
+     "llovio_algo_pct": 31.2
+    },
+    "brier_nuestra": 0.0444,
+    "brier_sin_aemet": 0.0473,
+    "brier_aemet_1l": 0.1171,
+    "brier_aemet_algo": 0.1253,
+    "brier_solo_votos": 0.0532,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1636,
+     "brier_de_la_prueba": 0.1636
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 5951,
+      "dicho": 1.5,
+      "llovio": 0.9
+     },
+     {
+      "tramo": "10-30",
+      "casos": 612,
+      "dicho": 18.5,
+      "llovio": 16.7
+     },
+     {
+      "tramo": "30-50",
+      "casos": 339,
+      "dicho": 39.9,
+      "llovio": 30.7
+     },
+     {
+      "tramo": "50-70",
+      "casos": 403,
+      "dicho": 60.7,
+      "llovio": 60.5
+     },
+     {
+      "tramo": "70-90",
+      "casos": 857,
+      "dicho": 81.4,
+      "llovio": 90.4
+     },
+     {
+      "tramo": "90-100",
+      "casos": 514,
+      "dicho": 94.7,
+      "llovio": 99.0
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 4530,
+      "dicho": 0.3,
+      "llovio": 0.3
+     },
+     {
+      "tramo": "10-30",
+      "casos": 720,
+      "dicho": 16.4,
+      "llovio": 2.2
+     },
+     {
+      "tramo": "30-50",
+      "casos": 383,
+      "dicho": 37.9,
+      "llovio": 2.9
+     },
+     {
+      "tramo": "50-70",
+      "casos": 345,
+      "dicho": 57.9,
+      "llovio": 9.0
+     },
+     {
+      "tramo": "70-90",
+      "casos": 506,
+      "dicho": 78.1,
+      "llovio": 24.9
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2192,
+      "dicho": 98.4,
+      "llovio": 72.6
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 4530,
+      "dicho": 0.3,
+      "llovio": 8.3
+     },
+     {
+      "tramo": "10-30",
+      "casos": 720,
+      "dicho": 16.4,
+      "llovio": 10.1
+     },
+     {
+      "tramo": "30-50",
+      "casos": 383,
+      "dicho": 37.9,
+      "llovio": 16.7
+     },
+     {
+      "tramo": "50-70",
+      "casos": 345,
+      "dicho": 57.9,
+      "llovio": 26.4
+     },
+     {
+      "tramo": "70-90",
+      "casos": 506,
+      "dicho": 78.1,
+      "llovio": 44.1
+     },
+     {
+      "tramo": "90-100",
+      "casos": 2192,
+      "dicho": 98.4,
+      "llovio": 85.8
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1371,
+      "llovio_de_cada_10": 9.4
+     },
+     "aemet_1l": {
+      "casos": 2698,
+      "llovio_de_cada_10": 6.4
+     },
+     "aemet_algo": {
+      "casos": 2698,
+      "llovio_de_cada_10": 7.8
+     }
+    }
+   },
+   "3": {
+    "ajuste": {
+     "casos": 8422,
+     "dias": 42,
+     "desde": "2026-10-20",
+     "hasta": "2026-11-30"
+    },
+    "prueba": {
+     "casos": 8590,
+     "dias": 24,
+     "desde": "2026-12-01",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 20.8,
+     "llovio_algo_pct": 31.4
+    },
+    "brier_nuestra": 0.0508,
+    "brier_sin_aemet": 0.0497,
+    "brier_aemet_1l": 0.1195,
+    "brier_aemet_algo": 0.1294,
+    "brier_solo_votos": 0.0582,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1648,
+     "brier_de_la_prueba": 0.1648
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 5781,
+      "dicho": 1.6,
+      "llovio": 1.2
+     },
+     {
+      "tramo": "10-30",
+      "casos": 720,
+      "dicho": 18.7,
+      "llovio": 16.7
+     },
+     {
+      "tramo": "30-50",
+      "casos": 376,
+      "dicho": 39.1,
+      "llovio": 36.7
+     },
+     {
+      "tramo": "50-70",
+      "casos": 394,
+      "dicho": 60.4,
+      "llovio": 63.5
+     },
+     {
+      "tramo": "70-90",
+      "casos": 926,
+      "dicho": 81.1,
+      "llovio": 89.0
+     },
+     {
+      "tramo": "90-100",
+      "casos": 393,
+      "dicho": 94.2,
+      "llovio": 98.5
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 4035,
+      "dicho": 0.5,
+      "llovio": 0.1
+     },
+     {
+      "tramo": "10-30",
+      "casos": 995,
+      "dicho": 16.0,
+      "llovio": 2.6
+     },
+     {
+      "tramo": "30-50",
+      "casos": 559,
+      "dicho": 37.9,
+      "llovio": 7.2
+     },
+     {
+      "tramo": "50-70",
+      "casos": 485,
+      "dicho": 57.5,
+      "llovio": 27.4
+     },
+     {
+      "tramo": "70-90",
+      "casos": 578,
+      "dicho": 78.8,
+      "llovio": 31.0
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1938,
+      "dicho": 97.6,
+      "llovio": 72.5
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 4035,
+      "dicho": 0.5,
+      "llovio": 8.0
+     },
+     {
+      "tramo": "10-30",
+      "casos": 995,
+      "dicho": 16.0,
+      "llovio": 10.6
+     },
+     {
+      "tramo": "30-50",
+      "casos": 559,
+      "dicho": 37.9,
+      "llovio": 21.1
+     },
+     {
+      "tramo": "50-70",
+      "casos": 485,
+      "dicho": 57.5,
+      "llovio": 43.5
+     },
+     {
+      "tramo": "70-90",
+      "casos": 578,
+      "dicho": 78.8,
+      "llovio": 53.8
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1938,
+      "dicho": 97.6,
+      "llovio": 84.2
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 1319,
+      "llovio_de_cada_10": 9.2
+     },
+     "aemet_1l": {
+      "casos": 2516,
+      "llovio_de_cada_10": 6.3
+     },
+     "aemet_algo": {
+      "casos": 2516,
+      "llovio_de_cada_10": 7.7
+     }
+    }
+   },
+   "4": {
+    "ajuste": {
+     "casos": 8315,
+     "dias": 42,
+     "desde": "2026-10-20",
+     "hasta": "2026-11-30"
+    },
+    "prueba": {
+     "casos": 8504,
+     "dias": 24,
+     "desde": "2026-12-01",
+     "hasta": "2026-12-24",
+     "llovio_1l_pct": 21.0,
+     "llovio_algo_pct": 31.6
+    },
+    "brier_nuestra": 0.068,
+    "brier_sin_aemet": 0.0701,
+    "brier_aemet_1l": 0.1194,
+    "brier_aemet_algo": 0.137,
+    "brier_solo_votos": 0.0727,
+    "frecuencia": {
+     "brier_del_ajuste": 0.1662,
+     "brier_de_la_prueba": 0.166
+    },
+    "tabla_nuestra": [
+     {
+      "tramo": "0-10",
+      "casos": 5857,
+      "dicho": 1.3,
+      "llovio": 2.7
+     },
+     {
+      "tramo": "10-30",
+      "casos": 665,
+      "dicho": 16.7,
+      "llovio": 23.3
+     },
+     {
+      "tramo": "30-50",
+      "casos": 442,
+      "dicho": 37.2,
+      "llovio": 40.3
+     },
+     {
+      "tramo": "50-70",
+      "casos": 675,
+      "dicho": 59.5,
+      "llovio": 72.3
+     },
+     {
+      "tramo": "70-90",
+      "casos": 639,
+      "dicho": 80.2,
+      "llovio": 90.9
+     },
+     {
+      "tramo": "90-100",
+      "casos": 226,
+      "dicho": 95.1,
+      "llovio": 100.0
+     }
+    ],
+    "tabla_aemet_1l": [
+     {
+      "tramo": "0-10",
+      "casos": 3606,
+      "dicho": 0.8,
+      "llovio": 0.3
+     },
+     {
+      "tramo": "10-30",
+      "casos": 1336,
+      "dicho": 15.9,
+      "llovio": 4.9
+     },
+     {
+      "tramo": "30-50",
+      "casos": 659,
+      "dicho": 38.0,
+      "llovio": 12.4
+     },
+     {
+      "tramo": "50-70",
+      "casos": 588,
+      "dicho": 57.7,
+      "llovio": 27.2
+     },
+     {
+      "tramo": "70-90",
+      "casos": 665,
+      "dicho": 77.7,
+      "llovio": 30.5
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1650,
+      "dicho": 97.3,
+      "llovio": 76.8
+     }
+    ],
+    "tabla_aemet_algo": [
+     {
+      "tramo": "0-10",
+      "casos": 3606,
+      "dicho": 0.8,
+      "llovio": 8.3
+     },
+     {
+      "tramo": "10-30",
+      "casos": 1336,
+      "dicho": 15.9,
+      "llovio": 15.9
+     },
+     {
+      "tramo": "30-50",
+      "casos": 659,
+      "dicho": 38.0,
+      "llovio": 23.8
+     },
+     {
+      "tramo": "50-70",
+      "casos": 588,
+      "dicho": 57.7,
+      "llovio": 43.2
+     },
+     {
+      "tramo": "70-90",
+      "casos": 665,
+      "dicho": 77.7,
+      "llovio": 47.4
+     },
+     {
+      "tramo": "90-100",
+      "casos": 1650,
+      "dicho": 97.3,
+      "llovio": 87.9
+     }
+    ],
+    "setenta_o_mas": {
+     "nuestra": {
+      "casos": 865,
+      "llovio_de_cada_10": 9.3
+     },
+     "aemet_1l": {
+      "casos": 2315,
+      "llovio_de_cada_10": 6.3
+     },
+     "aemet_algo": {
+      "casos": 2315,
+      "llovio_de_cada_10": 7.6
+     }
+    }
+   }
+  }
+ }
+}
