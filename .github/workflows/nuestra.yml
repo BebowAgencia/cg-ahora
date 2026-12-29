@@ -1,11 +1,16 @@
 # «Nuestra previsión» para la web y la app (docs/nuestra/). Lo hace nuestra.py.
 # No pide nada a AEMET: lee docs/ayer/hist/ (lo que deja ayer.yml) y las previsiones publicadas en temperaturas-mar-espana.
 # Minuto 28: lejos de ahora.yml (8 y 38) y de ayer.yml (20 y 50) para no pisarse al subir.
+# 29-12-2026: GitHub se salta pasadas programadas. Por eso también arranca cuando termina «Ayer cerrado» (siempre calcula:
+# trae datos nuevos) o «Temperatura de ahora» (solo calcula si la última pasada publicada tiene 90 minutos o más).
 name: Nuestra previsión
 
 on:
   schedule:
     - cron: "28 2,5,7,9,13,17,21,23 * * *"
+  workflow_run:
+    workflows: ["Ayer cerrado", "Temperatura de ahora"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -22,10 +27,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: ¿Toca calcular?
+        id: toca
+        env:
+          MOTIVO: ${{ github.event.workflow_run.name || github.event_name }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          from datetime import datetime, timezone
+          motivo = os.environ["MOTIVO"]
+          try:
+              gen = json.load(open("docs/nuestra/estado.json", encoding="utf-8"))["gen"]
+              minutos = (datetime.now(timezone.utc) - datetime.fromisoformat(gen.replace("Z", "+00:00"))).total_seconds() / 60
+          except Exception:
+              minutos = 9999
+          si = motivo in ("Ayer cerrado", "workflow_dispatch") or minutos >= 90
+          print("motivo: %s; última pasada hace %d minutos; calcular: %s" % (motivo, minutos, si), file=sys.stderr)
+          print("si=" + ("true" if si else "false"))
+          PY
+
       - name: Calcular
+        if: steps.toca.outputs.si == 'true'
         run: python3 nuestra.py
 
       - name: Guardar
+        if: steps.toca.outputs.si == 'true'
         run: |
           git config user.name "nuestra"
           git config user.email "nuestra@users.noreply.github.com"
